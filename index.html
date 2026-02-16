@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Manaar</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #fffafb;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .phone-wrapper {
+            width: 100%;
+            max-width: 414px;
+            background: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 25px;
+            box-sizing: border-box;
+        }
+
+        header {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 30px;
+        }
+
+        .avatar {
+            width: 90px;
+            height: 90px;
+            background: #ffe4e9;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(255, 182, 193, 0.3);
+        }
+
+        h1 {
+            font-size: 1.4rem;
+            color: #d63384;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .message-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .bubble {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 25px 25px 25px 5px;
+            color: #4a4a4a;
+            line-height: 1.6;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            border: 1px solid #fff0f3;
+        }
+
+        .highlight {
+            color: #ff4d6d;
+            font-weight: bold;
+        }
+
+        .footer-action {
+            padding: 20px 0;
+        }
+
+        .btn-love {
+            background: #ff758f;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 18px;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 117, 143, 0.4);
+            cursor: pointer;
+        }
+
+        .heart {
+            position: fixed;
+            font-size: 25px;
+            bottom: -50px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1000;
+            animation: floatUp 4s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-wrapper">
+    <header>
+        <div class="avatar">❤️</div>
+        <h1>For Manaar</h1>
+    </header>
+
+    <div class="message-container">
+        <div class="bubble">
+            Tu meri zindagi hai <span class="highlight">Manaar</span>.
+        </div>
+        
+        <div class="bubble">
+            I could never ever leave you. I love you so much. Things sometimes get really bad, but I still want to be by your side.
+        </div>
+
+        <div class="bubble">
+            Never wanna give you space, I could never leave you alone. I love you so much my baby, my love, my heart. I'll always be here.
+        </div>
+    </div>
+
+    <div class="footer-action">
+        <button class="btn-love" onclick="spawnHearts()">Tap for my heart</button>
+    </div>
+</div>
+
+<script>
+    function spawnHearts() {
+        for(let i=0; i<8; i++) {
+            setTimeout(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = ['❤️', '💖', '🌸', '✨'][Math.floor(Math.random() * 4)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                document.body.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 4000);
+            }, i * 150);
+        }
+    }
+</script>
+
+</body>
+</html>
